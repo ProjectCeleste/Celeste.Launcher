@@ -272,7 +272,7 @@ namespace Celeste_Launcher_Gui.Pages
                 }
 
                 CurrentUser.IsPreview = response.IsPreview;
-                PreviewBuildsMenuItem.IsChecked = CurrentUser.IsPreview;
+                UpdatePreviewBuildsMenuItem();
                 LegacyBootstrapper.UserConfig.LoadPreviewBuilds = response.IsPreview;
                 LegacyBootstrapper.UserConfig.Save(LegacyBootstrapper.UserConfigFilePath);
 
@@ -292,6 +292,13 @@ namespace Celeste_Launcher_Gui.Pages
             {
                 PreviewBuildsMenuItem.IsEnabled = true;
             }
+        }
+
+        private void UpdatePreviewBuildsMenuItem()
+        {
+            PreviewBuildsMenuItem.Header = CurrentUser?.IsPreview == true
+                ? Properties.Resources.OverviewDisablePreviewBuilds
+                : Properties.Resources.OverviewEnablePreviewBuilds;
         }
 
         private void OpenUpdater(object sender, RoutedEventArgs e)
@@ -323,7 +330,7 @@ namespace Celeste_Launcher_Gui.Pages
 
         private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            PreviewBuildsMenuItem.IsChecked = CurrentUser?.IsPreview ?? false;
+            UpdatePreviewBuildsMenuItem();
 
             try
             {

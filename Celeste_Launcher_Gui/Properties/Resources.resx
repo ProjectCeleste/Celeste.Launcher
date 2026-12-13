@@ -727,8 +727,11 @@ Age of Empires Online - Celeste Fan Project</value>
   <data name="OverviewGameScan" xml:space="preserve">
     <value>Game scan</value>
   </data>
-  <data name="OverviewPreviewBuilds" xml:space="preserve">
-    <value>Play preview builds</value>
+  <data name="OverviewEnablePreviewBuilds" xml:space="preserve">
+    <value>Enable preview builds</value>
+  </data>
+  <data name="OverviewDisablePreviewBuilds" xml:space="preserve">
+    <value>Disable preview builds</value>
   </data>
   <data name="PreviewBuildsEnabled" xml:space="preserve">
     <value>Preview builds have been enabled for your account.</value>

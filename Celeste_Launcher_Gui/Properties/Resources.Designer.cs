@@ -1403,11 +1403,20 @@ namespace Celeste_Launcher_Gui.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Play preview builds.
+        ///   Looks up a localized string similar to Enable preview builds.
         /// </summary>
-        public static string OverviewPreviewBuilds {
+        public static string OverviewEnablePreviewBuilds {
             get {
-                return ResourceManager.GetString("OverviewPreviewBuilds", resourceCulture);
+                return ResourceManager.GetString("OverviewEnablePreviewBuilds", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable preview builds.
+        /// </summary>
+        public static string OverviewDisablePreviewBuilds {
+            get {
+                return ResourceManager.GetString("OverviewDisablePreviewBuilds", resourceCulture);
             }
         }
 
