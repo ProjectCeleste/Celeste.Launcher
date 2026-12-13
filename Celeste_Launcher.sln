@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.10.12224.181 stable
+VisualStudioVersion = 18.10.12224.181
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Celeste_Launcher_Gui", "Celeste_Launcher_Gui\Celeste_Launcher_Gui.csproj", "{589BC356-4A36-42FB-AE10-95AEDEC36AE6}"
 EndProject
@@ -20,8 +20,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CelesteWindowsFirewallHelper", "CelesteWindowsFirewallHelper\CelesteWindowsFirewallHelper.csproj", "{419AA805-342F-438E-8306-82F31057BBF7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteamConverter", "SteamConverter\SteamConverter.csproj", "{D9C1FA27-0738-46AD-8F59-F2BAA27B6084}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Celeste.GameFiles.GameScanner", "..\Libs\ProjectCeleste.GameFiles.GameScanner\src\Celeste.GameFiles.GameScanner.csproj", "{37A0A08B-08FC-EBC4-C80E-B407AF475BAE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -53,10 +51,6 @@ Global
 		{D9C1FA27-0738-46AD-8F59-F2BAA27B6084}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D9C1FA27-0738-46AD-8F59-F2BAA27B6084}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D9C1FA27-0738-46AD-8F59-F2BAA27B6084}.Release|Any CPU.Build.0 = Release|Any CPU
-		{37A0A08B-08FC-EBC4-C80E-B407AF475BAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{37A0A08B-08FC-EBC4-C80E-B407AF475BAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{37A0A08B-08FC-EBC4-C80E-B407AF475BAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{37A0A08B-08FC-EBC4-C80E-B407AF475BAE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
