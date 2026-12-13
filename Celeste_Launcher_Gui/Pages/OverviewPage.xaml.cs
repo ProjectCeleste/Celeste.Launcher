@@ -276,6 +276,10 @@ namespace Celeste_Launcher_Gui.Pages
                 LegacyBootstrapper.UserConfig.LoadPreviewBuilds = response.IsPreview;
                 LegacyBootstrapper.UserConfig.Save(LegacyBootstrapper.UserConfigFilePath);
 
+                var spartanPath = Path.Combine(LegacyBootstrapper.UserConfig.GameFilesPath, "Spartan.exe");
+                if (File.Exists(spartanPath))
+                    File.Delete(spartanPath);
+
                 GenericMessageDialog.Show(CurrentUser.IsPreview
                     ? Properties.Resources.PreviewBuildsEnabled
                     : Properties.Resources.PreviewBuildsDisabled);
