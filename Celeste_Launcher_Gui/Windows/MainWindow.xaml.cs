@@ -1,6 +1,7 @@
 ﻿using Celeste_Launcher_Gui.Account;
 using Celeste_Launcher_Gui.Services;
 using Celeste_Public_Api.Logging;
+using Celeste_Public_Api.WebSocket_Api.WebSocket.CommandInfo.Member;
 using Serilog;
 using System;
 using System.Diagnostics;
@@ -62,6 +63,8 @@ namespace Celeste_Launcher_Gui.Windows
                     {
                         GameService.SetCredentials(savedCredentials.Email, savedCredentials.Password);
                         LegacyBootstrapper.CurrentUser = response.User;
+                        LegacyBootstrapper.UserConfig.LoadPreviewBuilds = response.User.IsPreview;
+                        LegacyBootstrapper.UserConfig.Save(LegacyBootstrapper.UserConfigFilePath);
                         NavigationFrame.Navigate(new Uri("Pages/OverviewPage.xaml", UriKind.Relative));
                     }
                     else

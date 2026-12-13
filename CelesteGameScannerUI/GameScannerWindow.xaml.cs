@@ -28,15 +28,16 @@ namespace CelesteGameScannerUI
         {
             var gameFilesPath = LegacyBootstrapper.UserConfig.GameFilesPath;
             var isSteam = LegacyBootstrapper.UserConfig.IsSteamVersion;
+            var isPreview = LegacyBootstrapper.UserConfig.LoadPreviewBuilds;
 
             InitializeComponent();
 
-            Logger.Information($"Initialized game scanner to directory {gameFilesPath}");
+            Logger.Information($"Initialized game scanner to directory {gameFilesPath}, is running preview builds: {isPreview}");
 
             if (!Directory.Exists(gameFilesPath))
                 Directory.CreateDirectory(gameFilesPath);
 
-            GameScanner = new GameScannerManager(gameFilesPath, isSteam);
+            GameScanner = new GameScannerManager(gameFilesPath, isSteam, isPreview);
         }
 
         private void OnClose(object sender, RoutedEventArgs e)

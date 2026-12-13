@@ -273,6 +273,8 @@ namespace Celeste_Launcher_Gui.Pages
 
                 CurrentUser.IsPreview = response.IsPreview;
                 PreviewBuildsMenuItem.IsChecked = CurrentUser.IsPreview;
+                LegacyBootstrapper.UserConfig.LoadPreviewBuilds = response.IsPreview;
+                LegacyBootstrapper.UserConfig.Save(LegacyBootstrapper.UserConfigFilePath);
 
                 GenericMessageDialog.Show(CurrentUser.IsPreview
                     ? Properties.Resources.PreviewBuildsEnabled

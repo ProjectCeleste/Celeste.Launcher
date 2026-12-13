@@ -70,6 +70,10 @@ namespace Celeste_Launcher_Gui
         [XmlElement(ElementName = "LimitCPUCores")]
         public bool LimitCPUCores { get; set; } = true;
 
+        [DefaultValue(false)]
+        [XmlElement(ElementName = "LoadPreviewBuilds")]
+        public bool LoadPreviewBuilds { get; set; } = false;
+
         public static UserConfig Load(string path)
         {
             var userConfig = XmlUtils.DeserializeFromFile<UserConfig>(path);

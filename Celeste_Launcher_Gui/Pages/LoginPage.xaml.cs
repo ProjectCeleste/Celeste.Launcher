@@ -109,6 +109,8 @@ namespace Celeste_Launcher_Gui.Pages
                     LegacyBootstrapper.UserConfig.Save(LegacyBootstrapper.UserConfigFilePath);
 
                     LegacyBootstrapper.CurrentUser = loginResult.User;
+                    LegacyBootstrapper.UserConfig.LoadPreviewBuilds = loginResult.User.IsPreview;
+                    LegacyBootstrapper.UserConfig.Save(LegacyBootstrapper.UserConfigFilePath);
 
                     NavigationService.Navigate(new Uri("Pages/OverviewPage.xaml", UriKind.Relative));
                 }
