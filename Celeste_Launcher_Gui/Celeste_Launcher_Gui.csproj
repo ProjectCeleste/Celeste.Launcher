@@ -168,7 +168,7 @@
     <Resource Include="Resources\ColorPicker\Labels.png" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Celeste.GameFiles.GameScanner" Version="8.1.0" />
+    <PackageReference Include="Celeste.GameFiles.GameScanner" Version="8.2.1" />
     <PackageReference Include="CredentialManagement.Standard" Version="1.0.4" />
     <PackageReference Include="Markdig" Version="0.36.2" />
     <PackageReference Include="Microsoft.Dism" Version="3.1.0" />

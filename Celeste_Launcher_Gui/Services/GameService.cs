@@ -108,7 +108,7 @@ namespace Celeste_Launcher_Gui.Services
 
                         Logger.Information("Preparing games canner api");
 
-                        var gameScannner = new GameScannerManager(gameFilePath, LegacyBootstrapper.UserConfig.IsSteamVersion);
+                        var gameScannner = new GameScannerManager(gameFilePath, LegacyBootstrapper.UserConfig.IsSteamVersion, LegacyBootstrapper.CurrentUser.IsPreview);
                         await gameScannner.InitializeFromCelesteManifest();
 
                         if (!await gameScannner.Scan(true))
