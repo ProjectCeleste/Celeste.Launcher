@@ -1,4 +1,5 @@
 ﻿using Celeste_Launcher_Gui.Account;
+using Celeste_Public_Api.WebSocket_Api.WebSocket;
 using Celeste_Launcher_Gui.Services;
 using Celeste_Public_Api.Logging;
 using Celeste_Public_Api.WebSocket_Api.WebSocket.CommandInfo.Member;
@@ -71,6 +72,11 @@ namespace Celeste_Launcher_Gui.Windows
                     {
                         GenericMessageDialog.Show(Properties.Resources.AutoLoginFailed, DialogIcon.Error);
                     }
+                }
+                catch (TlsNotSupportedException ex)
+                {
+                    Logger.Error(ex, ex.Message);
+                    GenericMessageDialog.Show(Properties.Resources.TlsNotSupportedError, DialogIcon.Error, DialogOptions.Ok);
                 }
                 catch (Exception ex)
                 {

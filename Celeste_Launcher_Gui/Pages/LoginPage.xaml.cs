@@ -1,4 +1,5 @@
 ﻿using Celeste_Launcher_Gui.Account;
+using Celeste_Public_Api.WebSocket_Api.WebSocket;
 using Celeste_Launcher_Gui.Extensions;
 using Celeste_Launcher_Gui.Services;
 using Celeste_Launcher_Gui.Windows;
@@ -121,6 +122,11 @@ namespace Celeste_Launcher_Gui.Pages
                     PasswordInputField.PasswordInputBox.Clear();
                     UserCredentialService.ClearVault();
                 }
+            }
+            catch (TlsNotSupportedException ex)
+            {
+                _logger.Error(ex, ex.Message);
+                GenericMessageDialog.Show(Properties.Resources.TlsNotSupportedError, DialogIcon.Error, DialogOptions.Ok);
             }
             catch (Exception ex)
             {

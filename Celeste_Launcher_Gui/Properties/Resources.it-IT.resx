@@ -934,4 +934,7 @@ Age of Empires Online - Celeste Fan Project</value>
   <data name="MSVCPUpdateNeeded" xml:space="preserve">
     <value>Il runtime di Visual C++ è obsoleto o mancante.\nIl gioco potrebbe bloccarsi senza un aggiornamento.\nScaricare ora il programma di installazione del runtime?</value>
   </data>
+  <data name="TlsNotSupportedError" xml:space="preserve">
+    <value>Impossibile stabilire una connessione sicura con il server. Il programma di avvio richiede TLS 1.2 o TLS 1.3, ma nessuno dei due è abilitato sul computer. Installa gli ultimi aggiornamenti di Windows, assicurati che TLS 1.2 non sia stato disattivato nelle impostazioni di sistema e riprova.</value>
+  </data>
 </root>

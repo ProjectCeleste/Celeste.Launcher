@@ -1,4 +1,5 @@
 ﻿using Celeste_Launcher_Gui.Extensions;
+using Celeste_Public_Api.WebSocket_Api.WebSocket;
 using Celeste_Launcher_Gui.Windows;
 using Celeste_Public_Api.Helpers;
 using Celeste_Public_Api.Logging;
@@ -53,6 +54,11 @@ namespace Celeste_Launcher_Gui.Pages
                     EmailInputGroup.IsEnabled = true;
                     ResentKeyBtn.IsEnabled = true;
                 }
+            }
+            catch (TlsNotSupportedException ex)
+            {
+                Logger.Error(ex, ex.Message);
+                GenericMessageDialog.Show(Properties.Resources.TlsNotSupportedError, DialogIcon.Error, DialogOptions.Ok);
             }
             catch (Exception ex)
             {
@@ -116,6 +122,11 @@ namespace Celeste_Launcher_Gui.Pages
                 {
                     GenericMessageDialog.Show(response.GetLocalizedMessage(), DialogIcon.Error);
                 }
+            }
+            catch (TlsNotSupportedException ex)
+            {
+                Logger.Error(ex, ex.Message);
+                GenericMessageDialog.Show(Properties.Resources.TlsNotSupportedError, DialogIcon.Error, DialogOptions.Ok);
             }
             catch (Exception ex)
             {

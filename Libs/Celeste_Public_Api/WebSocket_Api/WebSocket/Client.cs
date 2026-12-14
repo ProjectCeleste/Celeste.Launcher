@@ -20,6 +20,19 @@ namespace Celeste_Public_Api.WebSocket_Api.WebSocket
     {
         public const int ConnectionTimeoutInMilliseconds = 30 * 1000;
 
+        // SslProtocols.Tls13 is not exposed by netstandard2.0, but the .NET Framework 4.8 runtime
+        // understands the value. Schannel only negotiates TLS 1.3 on Windows 11 / Server 2022+;
+        // older Windows versions fall back to TLS 1.2.
+        private const SslProtocols Tls13 = (SslProtocols)12288;
+        private const SslProtocols AllowedSslProtocols = SslProtocols.Tls12 | Tls13;
+
+        // Schannel errors raised when none of the allowed TLS versions can be used on this system.
+        private const int SecEAlgorithmMismatch = unchecked((int)0x80090331); // "...do not possess a common algorithm"
+        private const int SecEUnsupportedFunction = unchecked((int)0x80090302); // "The function requested is not supported"
+
+        // Written from the socket's error callback thread, read in DoConnect.
+        private volatile Exception _tlsHandshakeError;
+
         private readonly string _uri;
 
         private Agent _agent;
@@ -42,12 +55,14 @@ namespace Celeste_Public_Api.WebSocket_Api.WebSocket
             try
             {
                 _agent = new Agent(_uri);
-                _agent.Security.EnabledSslProtocols = SslProtocols.Tls12;
+                _agent.Security.EnabledSslProtocols = AllowedSslProtocols;
             }
             catch (Exception ex)
             {
                 throw new Exception($"Invalid server URI ({_uri}).Exception: {ex.Message}");
             }
+
+            _tlsHandshakeError = null;
 
             _agent.Closed += WebSocket_Closed;
             _agent.Error += WebSocket_Error;
@@ -92,6 +107,14 @@ namespace Celeste_Public_Api.WebSocket_Api.WebSocket
 
             var receivedSocketCallback = await _socketCallbackSemaphore.WaitAsync(ConnectionTimeoutInMilliseconds);
 
+            if (State != ClientState.Connected && _tlsHandshakeError != null)
+            {
+                State = ClientState.Offline;
+                _logger.Error(_tlsHandshakeError, "TLS handshake failed: TLS 1.2 or TLS 1.3 is not available on this system");
+
+                throw new TlsNotSupportedException(_tlsHandshakeError);
+            }
+
             if (!receivedSocketCallback)
             {
                 State = ClientState.TimeOut;
@@ -128,6 +151,9 @@ namespace Celeste_Public_Api.WebSocket_Api.WebSocket
         {
             if (e.Exception == null) return;
 
+            if (IsTlsVersionUnavailable(e.Exception))
+                _tlsHandshakeError = e.Exception;
+
             if (e.Exception is SocketException exception && exception.ErrorCode == (int) SocketError.AccessDenied)
                 ErrorMessage = new SocketException((int) SocketError.ConnectionRefused).Message;
             else
@@ -140,6 +166,21 @@ namespace Celeste_Public_Api.WebSocket_Api.WebSocket
 
             State = ClientState.Offline;
             _socketCallbackSemaphore.Release();
+        }
+
+        private static bool IsTlsVersionUnavailable(Exception exception)
+        {
+            // Schannel reports the failure as a Win32Exception, either directly or wrapped
+            // in an AuthenticationException ("A call to SSPI failed, see inner exception").
+            for (var current = exception; current != null; current = current.InnerException)
+            {
+                if (current is Win32Exception win32 &&
+                    (win32.NativeErrorCode == SecEAlgorithmMismatch ||
+                     win32.NativeErrorCode == SecEUnsupportedFunction))
+                    return true;
+            }
+
+            return false;
         }
     }
 }

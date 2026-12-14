@@ -818,6 +818,15 @@ namespace Celeste_Launcher_Gui.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unable to establish a secure connection to the server. The launcher requires TLS 1.2 or TLS 1.3, but neither is enabled on your computer. Please install the latest Windows updates and make sure TLS 1.2 has not been disabled in your system settings, then try again..
+        /// </summary>
+        public static string TlsNotSupportedError {
+            get {
+                return ResourceManager.GetString("TlsNotSupportedError", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The launcher cannot be started from {0} because it is not allowed to write files here. Please install your launcher in a directory under &quot;Documents&quot; or a location where it is allowed to write files..
         /// </summary>
         public static string InstallationPathForbidden {

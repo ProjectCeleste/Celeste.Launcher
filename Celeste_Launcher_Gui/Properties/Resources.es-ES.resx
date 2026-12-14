@@ -934,4 +934,7 @@ Age of Empires Online - Celeste Fan Project</value>
   <data name="MSVCPUpdateNeeded" xml:space="preserve">
     <value>Su entorno de ejecución de Visual C++ está desactualizado o falta.\nEs probable que el juego se bloquee sin actualizarlo.\n¿Descargar ahora el instalador del entorno de ejecución?</value>
   </data>
+  <data name="TlsNotSupportedError" xml:space="preserve">
+    <value>No se pudo establecer una conexión segura con el servidor. El lanzador requiere TLS 1.2 o TLS 1.3, pero ninguno está habilitado en su equipo. Instale las últimas actualizaciones de Windows, asegúrese de que TLS 1.2 no se haya deshabilitado en la configuración del sistema y vuelva a intentarlo.</value>
+  </data>
 </root>

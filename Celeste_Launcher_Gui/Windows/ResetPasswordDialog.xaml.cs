@@ -1,4 +1,5 @@
 ﻿using Celeste_Launcher_Gui.Extensions;
+using Celeste_Public_Api.WebSocket_Api.WebSocket;
 using Celeste_Public_Api.Helpers;
 using Celeste_Public_Api.Logging;
 using Serilog;
@@ -61,6 +62,11 @@ namespace Celeste_Launcher_Gui.Windows
 
                 GenericMessageDialog.Show(response.GetLocalizedMessage(), DialogIcon.Error, DialogOptions.Ok);
             }
+            catch (TlsNotSupportedException ex)
+            {
+                Logger.Error(ex, ex.Message);
+                GenericMessageDialog.Show(Properties.Resources.TlsNotSupportedError, DialogIcon.Error, DialogOptions.Ok);
+            }
             catch (Exception ex)
             {
                 Logger.Error(ex, ex.Message);
@@ -95,6 +101,11 @@ namespace Celeste_Launcher_Gui.Windows
                 {
                     GenericMessageDialog.Show(response.GetLocalizedMessage(), DialogIcon.Error, DialogOptions.Ok);
                 }
+            }
+            catch (TlsNotSupportedException ex)
+            {
+                Logger.Error(ex, ex.Message);
+                GenericMessageDialog.Show(Properties.Resources.TlsNotSupportedError, DialogIcon.Error, DialogOptions.Ok);
             }
             catch (Exception ex)
             {
