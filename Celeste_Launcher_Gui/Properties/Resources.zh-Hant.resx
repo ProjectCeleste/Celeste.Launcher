@@ -922,4 +922,7 @@ Age of Empires Online - Celeste Fan Project</value>
   <data name="MSVCPUpdateNeeded" xml:space="preserve">
     <value>您的 Visual C++ 執行階段已過時或遺失。\n如果不更新，遊戲很可能會當機。\n要立即下載執行階段安裝程式嗎？</value>
   </data>
+  <data name="TlsNotSupportedError" xml:space="preserve">
+    <value>無法與伺服器建立安全連線。啟動器需要 TLS 1.2 或 TLS 1.3，但您的電腦未啟用其中任何一個。請安裝最新的 Windows 更新，並確認 TLS 1.2 未在系統設定中停用，然後再試一次。</value>
+  </data>
 </root>

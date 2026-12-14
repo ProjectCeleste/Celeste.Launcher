@@ -495,10 +495,10 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.pt-BR.resx</DependentUpon>
     </Compile>
-    <Compile Update="Properties\Resources.zh-CHT.Designer.cs">
+    <Compile Update="Properties\Resources.zh-Hant.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.zh-CHT.resx</DependentUpon>
+      <DependentUpon>Resources.zh-Hant.resx</DependentUpon>
     </Compile>
     <Compile Update="Properties\Settings.Designer.cs">
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
@@ -533,8 +533,8 @@
       <LastGenOutput>Resources.pt-BR.Designer.cs</LastGenOutput>
       <Generator>PublicResXFileCodeGenerator</Generator>
     </EmbeddedResource>
-    <EmbeddedResource Update="Properties\Resources.zh-CHT.resx">
-      <LastGenOutput>Resources.zh-CHT.Designer.cs</LastGenOutput>
+    <EmbeddedResource Update="Properties\Resources.zh-Hant.resx">
+      <LastGenOutput>Resources.zh-Hant.Designer.cs</LastGenOutput>
       <Generator>PublicResXFileCodeGenerator</Generator>
     </EmbeddedResource>
     <EmbeddedResource Update="Properties\Resources.resx">
