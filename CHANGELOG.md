@@ -1,5 +1,9 @@
 # Change Log
 
+## [3.21.0](https://github.com/ProjectCeleste/Celeste.Launcher/releases/tag/v3.21.0) (2026-12-15)
+- Launcher will now also work with TLS 1.3, and give an error message if the TLS version is insufficient.
+- Allow players to play preview builds of the game (more news to follow on this).
+
 ## [3.19.0](https://github.com/ProjectCeleste/Celeste.Launcher/releases/tag/v3.19.0) (2026-07-10)
 - Enable Limit CPU Cores by default - CWO333
 
