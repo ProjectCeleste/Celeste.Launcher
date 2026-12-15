@@ -935,6 +935,6 @@ Age of Empires Online - Celeste Fan Project</value>
     <value>Ihre Visual C++-Runtime ist veraltet oder fehlt.\nDas Spiel wird ohne Aktualisierung wahrscheinlich abstürzen.\nDen Runtime-Installer jetzt herunterladen?</value>
   </data>
   <data name="TlsNotSupportedError" xml:space="preserve">
-    <value>Es konnte keine sichere Verbindung zum Server hergestellt werden. Der Launcher benötigt TLS 1.2 oder TLS 1.3, aber keines davon ist auf Ihrem Computer aktiviert. Bitte installieren Sie die neuesten Windows-Updates, stellen Sie sicher, dass TLS 1.2 nicht in Ihren Systemeinstellungen deaktiviert wurde, und versuchen Sie es dann erneut.</value>
+    <value>Um Age of Empires Online zu spielen, muss TLS 1.2 oder 1.3 auf Ihrem Computer aktiviert sein. Stellen Sie sicher, dass Windows auf dem neuesten Stand ist und TLS 1.2 oder 1.3 aktiviert ist, und versuchen Sie es dann erneut.</value>
   </data>
 </root>
